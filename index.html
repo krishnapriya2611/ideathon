@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Journeys - Premium Transport Booking</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Full-screen Map Container -->
+    <div id="map"></div>
+
+    <!-- Live Tracking Banner -->
+    <div class="live-banner hidden" id="live-banner">
+        <div class="pulse-ring"></div>
+        <div class="live-text">
+            <strong>Live Tracking</strong>
+            <span id="eta">En route to destination...</span>
+        </div>
+        <button id="end-trip" class="btn-cancel">End Trip</button>
+    </div>
+
+    <!-- Booking Overlay -->
+    <div class="booking-panel" id="booking-panel">
+        <header class="panel-header">
+            <h2>Where to?</h2>
+            <p>Plan your journey in style.</p>
+        </header>
+        
+        <form id="journey-form">
+            <div class="input-group">
+                <i data-lucide="map-pin" class="icon icon-start"></i>
+                <input type="text" id="start-location" placeholder="Starting point (e.g., Downtown)" required>
+            </div>
+            
+            <div class="input-spacer">
+                <div class="dots"></div>
+            </div>
+
+            <div class="input-group">
+                <i data-lucide="navigation" class="icon icon-dest"></i>
+                <input type="text" id="end-location" placeholder="Destination (e.g., Airport)" required>
+            </div>
+
+            <div class="transport-modes">
+                <h3>Select Mode</h3>
+                <div class="mode-grid">
+                    <label class="mode-card">
+                        <input type="radio" name="transport" value="walk" data-price="Free">
+                        <div class="card-content">
+                            <i data-lucide="footprints"></i>
+                            <span>Walk</span>
+                        </div>
+                    </label>
+                    <label class="mode-card">
+                        <input type="radio" name="transport" value="bike" data-price="₹40">
+                        <div class="card-content">
+                            <i data-lucide="bike"></i>
+                            <span>Bike</span>
+                        </div>
+                    </label>
+                    <label class="mode-card">
+                        <input type="radio" name="transport" value="transit" data-price="₹60">
+                        <div class="card-content">
+                            <i data-lucide="bus"></i>
+                            <span>Transit</span>
+                        </div>
+                    </label>
+                    <label class="mode-card">
+                        <input type="radio" name="transport" value="car" data-price="₹250" checked>
+                        <div class="card-content">
+                            <i data-lucide="car"></i>
+                            <span>Ride</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <div class="price-estimate">
+                <span>Estimated Cost</span>
+                <strong id="price-display">₹250</strong>
+            </div>
+
+            <button type="submit" class="btn-primary" id="continue-btn">Continue to Payment</button>
+        </form>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal-overlay hidden" id="payment-modal">
+        <div class="modal">
+            <header class="modal-header">
+                <h3>Payment Details</h3>
+                <button class="close-btn" id="close-payment"><i data-lucide="x"></i></button>
+            </header>
+            <div class="modal-body">
+                <div class="summary">
+                    <div class="summary-row">
+                        <span>Ride to Destination</span>
+                        <span id="modal-price">₹250</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Taxes & Fees</span>
+                        <span>₹20</span>
+                    </div>
+                    <div class="summary-total">
+                        <span>Total</span>
+                        <span id="modal-total">₹270</span>
+                    </div>
+                </div>
+
+                <div class="card-input">
+                    <label>Card Information</label>
+                    <div class="card-fields">
+                        <input type="text" placeholder="Card Number" value="•••• •••• •••• 4242">
+                        <div class="row">
+                            <input type="text" placeholder="MM/YY" value="12/26">
+                            <input type="text" placeholder="CVC" value="123">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-primary pay-btn" id="pay-btn">
+                    <span class="btn-text">Pay & Confirm</span>
+                    <i data-lucide="loader-2" class="spinner hidden"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="script.js"></script>
+</body>
+</html>
